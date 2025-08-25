@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram E-Commerce Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        .cart-sidebar {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        .cart-sidebar.open {
+            transform: translateX(0);
+        }
+        .admin-panel {
+            display: none;
+        }
+        .admin-panel.active {
+            display: block;
+        }
+        .store.active {
+            display: block;
+        }
+        .store {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Sachin 😎 store 🔥🚚</h1>
+                <div class="flex items-center space-x-4">
+                    <button id="storeBtn" class="px-4 py-2 bg-blue-500 hover:bg-blue-400 rounded-md transition-colors">
+                        <i class="fas fa-store mr-2"></i>Store
+                    </button>
+                    <button id="adminBtn" class="px-4 py-2 bg-green-500 hover:bg-green-400 rounded-md transition-colors">
+                        <i class="fas fa-cog mr-2"></i>Admin
+                    </button>
+                    <button id="cartBtn" class="relative px-4 py-2 bg-purple-500 hover:bg-purple-400 rounded-md transition-colors">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Store Section -->
+    <div id="store" class="store active container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-8 mb-8 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4">Welcome to Our Sachin Store</h2>
+                <p class="text-xl mb-6">Shop with confidene because this platform is secure 🔐</p>
+                <div class="bg-white bg-opacity-20 p-6 rounded-lg">
+                    <div class="flex items-center justify-center space-x-4">
+                        <i class="fas fa-bolt text-yellow-300 text-3xl"></i>
+                        <p class="text-lg">Trust Him Because product your but promise my</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <h3 class="text-2xl font-bold mb-6 text-gray-800">Featured Products</h3>
+        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+            <!-- Products will be dynamically loaded here -->
+        </div>
+
+        <!-- Testimonials -->
+        <div class="bg-gray-100 rounded-lg p-8 mb-8">
+            <h3 class="text-2xl font-bold mb-6 text-center">What Our Customers Say</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">JS</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">John Smith</h4>
+                            <div class="text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The Telegram notifications are amazing! Got instant confirmation of my order."</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">SD</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Sarah Davis</h4>
+                            <div class="text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Excellent customer service and fast delivery. The bot integration is seamless!"</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">MJ</div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Mike Johnson</h4>
+                            <div class="text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Love getting purchase updates on Telegram. Makes tracking orders so convenient!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Admin Dashboard</h2>
+            
+            <!-- Telegram Settings -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4 text-blue-600">Enter only Admin 🔥</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">fire </label>
+                        <input type="text" id="botToken" value="8462326126:AAE0oEnF6JinSEGx8ZLp_NLxU7p7gYioKZI" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">water</label>
+                        <input type="text" id="chatId" value="7675984208" 
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <button onclick="saveTelegramSettings()" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors">
+                    <i class="fas fa-save mr-2"></i>Save Settings
+                </button>
+            </div>
+
+            <!-- Add Product Form -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4 text-green-600">Add New Product</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Product Name</label>
+                        <input type="text" id="productName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Price ($)</label>
+                        <input type="number" id="productPrice" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea id="productDescription" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" rows="3"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Image URL</label>
+                        <input type="url" id="productImage" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <button onclick="addProduct()" class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition-colors">
+                    <i class="fas fa-plus mr-2"></i>Add Product
+                </button>
+            </div>
+
+            <!-- Products Management -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-purple-600">Manage Products</h3>
+                <div id="adminProducts" class="space-y-4">
+                    <!-- Products will be listed here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders List -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-semibold mb-4 text-orange-600">Recent Orders</h3>
+            <div id="ordersList" class="space-y-3">
+                <!-- Orders will be listed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="cart-sidebar fixed top-0 right-0 w-96 h-full bg-white shadow-2xl z-50 overflow-y-auto">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Your Cart</h2>
+                <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="cartItems" class="mb-6">
+                <!-- Cart items will be dynamically loaded here -->
+            </div>
+            
+            <div class="border-t pt-4 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-semibold">Total:</span>
+                    <span id="cartTotal" class="text-xl font-bold text-green-600">$0.00</span>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Customer Info</label>
+                    <input type="text" id="customerName" placeholder="Your Name" class="w-full px-3 py-2 border border-gray-300 rounded-md mb-2">
+                    <input type="email" id="customerEmail" placeholder="Your Email" class="w-full px-3 py-2 border border-gray-300 rounded-md mb-2">
+                    <input type="tel" id="customerPhone" placeholder="Your Phone" class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                
+                <button onclick="checkout()" class="w-full bg-green-500 text-white py-3 rounded-md hover:bg-green-600 transition-colors">
+                    <i class="fas fa-paper-plane mr-2"></i>Complete Purchase & Send Telegram Notification
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Notification -->
+    <div id="notification" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-md shadow-lg z-50 transform transition-transform duration-300 translate-y-[-100px]">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="notificationMessage"></span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data
+        let products = JSON.parse(localStorage.getItem('products')) || [
+            {
+                id: 1,
+                name: "Wireless Headphones",
+                price: 89.99,
+                description: "Premium wireless headphones with noise cancellation",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8fb4a04e-7c69-4667-aebf-b487d06e6352.png"
+            },
+            {
+                id: 2,
+                name: "Smart Watch",
+                price: 199.99,
+                description: "Advanced smartwatch with health monitoring",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2c573162-f610-4262-b029-9687c9e54573.png"
+            },
+            {
+                id: 3,
+                name: "Laptop Stand",
+                price: 49.99,
+                description: "Adjustable laptop stand for ergonomic workspace",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/87bcd751-5b14-4fb8-a383-fffe3782cc59.png"
+            },
+            {
+                id: 4,
+                name: "Wireless Mouse",
+                price: 29.99,
+                description: "Ergonomic wireless mouse with precision tracking",
+                image: "https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1a01199-3257-48b9-abfd-856a97e87f84.png"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let telegramSettings = JSON.parse(localStorage.getItem('telegramSettings')) || {
+            botToken: "8462326126:AAE0oEnF6JinSEGx8ZLp_NLxU7p7gYioKZI",
+            chatId: "7675984208"
+        };
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            updateCartCount();
+            setupEventListeners();
+            loadAdminProducts();
+            loadOrders();
+        });
+
+        function setupEventListeners() {
+            // Navigation
+            document.getElementById('storeBtn').addEventListener('click', () => showSection('store'));
+            document.getElementById('adminBtn').addEventListener('click', () => showSection('adminPanel'));
+            document.getElementById('cartBtn').addEventListener('click', openCart);
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('overlay').addEventListener('click', closeCart);
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.store, .admin-panel').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = `
+                    <div class="product-card bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="product-image w-full h-full object-cover" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/27e40f96-330e-4e6b-ab10-f09af8f699f4.png'">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-lg mb-2">${product.name}</h4>
+                            <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-bold text-green-600">$${product.price.toFixed(2)}</span>
+                                <button onclick="addToCart(${product.id})" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors">
+                                    <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productCard;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification('Product added to cart!');
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('open');
+            document.getElementById('overlay').classList.remove('hidden');
+            loadCartItems();
+        }
+
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('overlay').classList.add('hidden');
+        }
+
+        function loadCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = `
+                    <div class="flex items-center justify-between py-3 border-b">
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md mr-4" onerror="this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d307049e-e842-4ca0-93b2-ce7fe5e4dd27.png'">
+                            <div>
+                                <h4 class="font-semibold">${item.name}</h4>
+                                <p class="text-gray-600">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="w-8 h-8 bg-gray-200 rounded-md">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="w-8 h-8 bg-gray-200 rounded-md">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItems.innerHTML += cartItem;
+            });
+            
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updateQuantity(productId, newQuantity) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    item.quantity = newQuantity;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    loadCartItems();
+                    updateCartCount();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+            updateCartCount();
+            showNotification('Product removed from cart');
+        }
+
+        async function checkout() {
+            const name = document.getElementById('customerName').value;
+            const email = document.getElementById('customerEmail').value;
+            const phone = document.getElementById('customerPhone').value;
+            
+            if (!name || !email || !phone) {
+                showNotification('Please fill in all customer details', 'error');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                showNotification('Your cart is empty', 'error');
+                return;
+            }
+            
+            // Create order
+            const order = {
+                id: Date.now(),
+                customer: { name, email, phone },
+                items: [...cart],
+                total: cart.reduce((total, item) => total + (item.price * item.quantity), 0),
+                date: new Date().toLocaleString()
+            };
+            
+            orders.unshift(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Send Telegram notification
+            await sendTelegramNotification(order);
+            
+            // Clear cart
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            
+            closeCart();
+            showNotification('Order placed successfully! Telegram notification sent.');
+            
+            // Update orders list in admin panel
+            loadOrders();
+        }
+
+        async function sendTelegramNotification(order) {
+            const { botToken, chatId } = telegramSettings;
+            
+            let message = `🛒 *New Order Received!* 🛒\n\n`;
+            message += `*Customer:* ${order.customer.name}\n`;
+            message += `*Email:* ${order.customer.email}\n`;
+            message += `*Phone:* ${order.customer.phone}\n`;
+            message += `*Order ID:* #${order.id}\n`;
+            message += `*Date:* ${order.date}\n\n`;
+            message += `*Items:*\n`;
+            
+            order.items.forEach(item => {
+                message += `• ${item.name} - $${item.price} x ${item.quantity}\n`;
+            });
+            
+            message += `\n*Total:* $${order.total.toFixed(2)}`;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: chatId,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                const data = await response.json();
+                if (!data.ok) {
+                    console.error('Telegram API error:', data);
+                }
+            } catch (error) {
+                console.error('Failed to send Telegram message:', error);
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageEl = document.getElementById('notificationMessage');
+            
+            messageEl.textContent = message;
+            notification.className = `fixed top-4 right-4 px-6 py-3 rounded-md shadow-lg z-50 transform transition-transform duration-300 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} text-white`;
+            
+            notification.style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateY(-100px)';
+            }, 3000);
+        }
+
+        // Admin functions
+        function saveTelegramSettings() {
+            telegramSettings.botToken = document.getElementById('botToken').value;
+            telegramSettings.chatId = document.getElementById('chatId').value;
+            localStorage.setItem('telegramSettings', JSON.stringify(telegramSettings));
+            showNotification('Telegram settings saved!');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const description = document.getElementById('productDescription').value;
+            const image = document.getElementById('productImage').value;
+            
+            if (!name || !price || !description) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newProduct = {
+                id: Date.now(),
+                name,
+                price,
+                description,
+                image: image || 'https://placehold.co/400x300?text=Product+Image'
+            };
+            
+            products.push(newProduct);
+            localStorage.setItem('products', JSON.stringify(products));
+            
+            // Clear form
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productImage').value = '';
+            
+            loadProducts();
+            loadAdminProducts();
+            showNotification('Product added successfully!');
+        }
+
+        function loadAdminProducts() {
+            const adminProducts = document.getElementById('adminProducts');
+            adminProducts.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = `
+                    <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.name}" class="w-16 h-16 object-cover rounded-md mr-4" onerror="this.src='https://placehold.co/64x64?text=Product'">
+                            <div>
+                                <h4 class="font-semibold">${product.name}</h4>
+                                <p class="text-gray-600">$${product.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteProduct(${product.id})" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                adminProducts.innerHTML += productCard;
+            });
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products = products.filter(product => product.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProducts();
+                loadAdminProducts();
+                showNotification('Product deleted successfully!');
+            }
+        }
+
+        function loadOrders() {
+            const ordersList = document.getElementById('ordersList');
+            ordersList.innerHTML = '';
+            
+            orders.slice(0, 10).forEach(order => {
+                const orderCard = `
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-semibold">Order #${order.id}</h4>
+                                <p class="text-sm text-gray-600">${order.customer.name} - ${order.customer.email}</p>
+                            </div>
+                            <span class="text-lg font-bold text-green-600">$${order.total.toFixed(2)}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">${order.date}</p>
+                        <div class="text-sm">
+                            ${order.items.length} item(s) purchased
+                        </div>
+                    </div>
+                `;
+                ordersList.innerHTML += orderCard;
+            });
+        }
+    </script>
+</body>
+</html>
+
